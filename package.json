@@ -1,0 +1,39 @@
+{
+  "name": "decky-family-players",
+  "description": "Local nicknames and Steam’s native account picker in the Gaming Mode header.",
+  "version": "1.1.0",
+  "type": "module",
+  "author": "bcpletcher",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bcpletcher/decky-family-players.git"
+  },
+  "license": "BSD-3-Clause",
+  "scripts": {
+    "build": "rollup -c",
+    "check": "tsc --noEmit",
+    "package": "pnpm build && python3 -B package_plugin.py"
+  },
+  "packageManager": "pnpm@10.24.0",
+  "devDependencies": {
+    "@decky/rollup": "1.0.2",
+    "@decky/ui": "5.0.4",
+    "@types/react": "19.1.1",
+    "@types/react-dom": "19.1.1",
+    "rollup": "4.59.0",
+    "typescript": "5.9.3",
+    "prettier": "3.7.4"
+  },
+  "dependencies": {
+    "@decky/api": "1.2.0",
+    "tslib": "2.8.1"
+  },
+  "pnpm": {
+    "peerDependencyRules": {
+      "ignoreMissing": [
+        "react",
+        "react-dom"
+      ]
+    }
+  }
+}

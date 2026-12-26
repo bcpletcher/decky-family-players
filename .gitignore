@@ -1,0 +1,14 @@
+node_modules/
+dist/
+out/
+*.zip
+*.log
+*.py[cod]
+__pycache__/
+.DS_Store
+._*
+players.json
+*.vdf
+.env*
+
+nicknames.json

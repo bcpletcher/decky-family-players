@@ -1,0 +1,11 @@
+{
+  "name": "Family Players",
+  "author": "bcpletcher",
+  "flags": [],
+  "api_version": 1,
+  "publish": {
+    "tags": ["utility", "family", "accounts"],
+    "description": "Open Steam’s account chooser from the top bar and give each remembered player a local nickname.",
+    "image": "https://raw.githubusercontent.com/bcpletcher/decky-family-players/main/assets/store.png"
+  }
+}
