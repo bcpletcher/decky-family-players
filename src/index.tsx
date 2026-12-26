@@ -162,13 +162,15 @@ function HomeControl() {
       const inset = Math.max(10, Math.min(32, view.innerWidth - rect.right));
       // Full-width headers can reserve a real slot before Search. A floating
       // status bar leaves room for the switcher outside its left edge.
+      // Steam's focus handling replaces the button's class list. Keep layout
+      // state in data attributes so returning to content preserves spacing.
       const separate =
         rect.left >= inset + 152 && layout.overflowX === "visible";
-      pill.classList.toggle("fp-inline", !separate);
+      pill.toggleAttribute("data-fp-inline", !separate);
       pill.style.setProperty("--fp-inset", inset - rect.left + "px");
       const space = separate ? rect.left - inset - 8 : view.innerWidth * 0.36;
-      pill.classList.toggle(
-        "fp-compact",
+      pill.toggleAttribute(
+        "data-fp-compact",
         space <
           165 +
             Math.min(
@@ -176,14 +178,16 @@ function HomeControl() {
               (pill.querySelector(".fp-player")?.textContent?.length ?? 0) * 9,
             ),
       );
-      pill.classList.toggle("fp-small", space < 144);
+      pill.toggleAttribute("data-fp-small", space < 144);
       if (
         !separate &&
-        search &&
+        search?.isConnected &&
+        search.getBoundingClientRect().width > 0 &&
         search.getBoundingClientRect().left <
           pill.getBoundingClientRect().right - 1
       ) {
-        pill.classList.add("fp-compact", "fp-small");
+        pill.toggleAttribute("data-fp-compact", true);
+        pill.toggleAttribute("data-fp-small", true);
       }
     };
     const size = new ResizeObserver(align);
@@ -216,9 +220,9 @@ function HomeControl() {
         backdrop-filter:blur(var(--float-blur,16px)); cursor:pointer;
         box-shadow:inset 0 0 0 1px var(--float-stroke,#ffffff24); pointer-events:auto; z-index:28;
       }
-      #family-switch.fp-inline {position:relative; left:auto; order:-100; flex:0 0 auto; align-self:center; height:min(100%,36px); margin:0 auto 0 12px; transform:translateX(-4px);}
-      #family-switch.fp-compact .fp-player, #family-switch.fp-compact img, #family-switch.fp-small span {display:none}
-      #family-switch.fp-small {padding:0 8px}
+      #family-switch[data-fp-inline] {position:relative; left:auto; order:-100; flex:0 0 auto; align-self:center; height:min(100%,36px); margin:0 auto 0 12px; transform:translateX(-4px);}
+      #family-switch[data-fp-compact] .fp-player, #family-switch[data-fp-compact] img, #family-switch[data-fp-small] span {display:none}
+      #family-switch[data-fp-small] {padding:0 8px}
       #family-switch img { border-radius:50%; width:22px; height:22px; margin-left:-8px }
       #family-switch .fp-player {overflow:hidden; text-overflow:ellipsis; max-width:18vw;padding-right:10px; margin-right:2px; border-right:1px solid #ffffff54}
       #family-switch:is(:hover,:focus,.gpfocus,.family-active) { background:var(--float-focus,#e7f5ff)!important; color:var(--float-focus-fg,#162435) !important }

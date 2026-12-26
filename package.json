@@ -1,7 +1,7 @@
 {
   "name": "decky-family-players",
   "description": "Local nicknames and Steam’s native account picker in the Gaming Mode header.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "type": "module",
   "author": "bcpletcher",
   "repository": {

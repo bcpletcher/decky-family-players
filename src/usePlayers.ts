@@ -23,8 +23,12 @@ export async function saveNames(values: Record<string, string>) {
 }
 
 async function players() {
-  const store = ((findSP() || window) as Window & { loginStore?: LocalStore })
-    .loginStore;
+  // Decky runs in Steam’s shared context. The Gaming Mode header lives
+  // in a separate window which may not expose the login store.
+  type SteamWindow = Window & { loginStore?: LocalStore };
+  const store =
+    (window as SteamWindow).loginStore ??
+    (findSP() as SteamWindow | undefined)?.loginStore;
   const accounts = await SteamClient.User.GetLoginUsers().catch(
     () => store?.GetLoginUsers?.() || [],
   );

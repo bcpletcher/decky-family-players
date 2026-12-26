@@ -6,7 +6,7 @@ Switch between the Steam accounts remembered on a shared Steam Deck. The **Switc
 
 ## Install
 
-1. Install [Decky Loader](https://github.com/SteamDeckHomebrew/decky-loader) and download the **FamilyPlayers-v1.1.0.zip** asset from [Releases](https://github.com/bcpletcher/decky-family-players/releases). Leave it zipped. GitHub’s automatic source archives are for developers.
+1. Install [Decky Loader](https://github.com/SteamDeckHomebrew/decky-loader) and download the **FamilyPlayers-v1.1.1.zip** asset from [Releases](https://github.com/bcpletcher/decky-family-players/releases). Leave it zipped. GitHub’s automatic source archives are for developers.
 2. In Gaming Mode, open **… → Decky → Settings** and enable Developer Mode. In the Developer page choose **Install Plugin from ZIP** and select the downloaded archive. You can turn Developer Mode off afterward.
 3. Remember at least two accounts in Steam. Open **… → Decky → Family Players**, enter optional nicknames, and choose **Save on this Deck**. Clear a field and save to restore that Steam display name.
 

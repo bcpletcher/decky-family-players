@@ -16,4 +16,8 @@ Record SteamOS channel, Steam client build, Decky version, plugin commit, enable
 - Confirm a running game blocks activation. Test the native PIN prompt, cancellation, a removed profile, and account chooser accessibility. Confirm unloading removes the button and custom labels.
 - Compare existing store alternatives. Collect an independent Stable or Beta report. Keep the authorship disclosure in any discussion with maintainers.
 
-The local browser checks use synthetic profiles and representative header layouts. They do not count as hardware or community certification.
+## Verification performed for 1.1.1
+
+On a Steam Deck running SteamOS 3.9.8, installed the ZIP using Decky and verified both local nicknames, the active profile picture, the native chooser and returning to the same account. Checked the header before and after focus changes with all CSS Loader themes off and with Float, its Banner preset and a custom palette. Navigation events exercised Right to Search, Left to the switcher and Down to the previous game. No actual account change was performed in this run.
+
+Separate browser checks used synthetic profiles and three representative layouts at four widths. SteamOS channel coverage, physical controller testing and independent community review remain open.

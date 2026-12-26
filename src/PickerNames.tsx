@@ -91,11 +91,11 @@ export function PickerNames({ players }: { players: Player[] }) {
         !owned.size &&
         !changes.some(
           (c) =>
-            c.target instanceof Element &&
+            c.target instanceof doc.defaultView!.Element &&
             (c.target.closest('[role="list"], .JP-uQ9bgt4Q-') ||
               Array.from(c.addedNodes).some(
                 (n) =>
-                  n instanceof Element &&
+                  n instanceof doc.defaultView!.Element &&
                   (n.matches('[role="list"], .JP-uQ9bgt4Q-') ||
                     n.querySelector('[role="list"], .JP-uQ9bgt4Q-')),
               )),

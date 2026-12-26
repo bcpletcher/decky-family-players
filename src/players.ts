@@ -38,7 +38,7 @@ export async function resolvePlayers(
         display: profile.personaName || "Steam player",
         alias: saved[id] || "",
         avatar:
-          /^(data:image\/(png|jpeg|webp);base64,|https?:|steam:|file:|blob:)/i.test(
+          /^(data:image\/(png|jpeg|webp);base64,|\/avatarcache\/[a-z0-9_-]+\.(?:png|jpg|jpeg|webp)$|https?:|steam:|file:|blob:)/i.test(
             profile.avatarUrl,
           )
             ? profile.avatarUrl
