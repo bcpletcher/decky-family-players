@@ -12,7 +12,7 @@ import {
 import { createPortal } from "react-dom";
 import { useEffect, useState } from "react";
 
-import { PickerNames } from "./PickerNames";
+import { PickerNames, requestPicker } from "./PickerNames";
 import { usePlayers, saveNames } from "./usePlayers";
 import { validate } from "./players";
 function Arrows() {
@@ -41,7 +41,7 @@ function openChooser() {
     });
     return;
   }
-  SteamClient.URL.ExecuteSteamURL("steam://changeuser");
+  requestPicker();
 }
 
 // Treat the whole top row as a single stop above the content. Remember the
@@ -167,18 +167,18 @@ function HomeControl() {
       const separate =
         rect.left >= inset + 152 && layout.overflowX === "visible";
       pill.toggleAttribute("data-fp-inline", !separate);
-      pill.style.setProperty("--fp-inset", inset - rect.left + "px");
+      pill.style.setProperty("--fp-inset", inset + "px");
       const space = separate ? rect.left - inset - 8 : view.innerWidth * 0.36;
       pill.toggleAttribute(
         "data-fp-compact",
         space <
-          165 +
+          100 +
             Math.min(
               view.innerWidth * 0.18,
               (pill.querySelector(".fp-player")?.textContent?.length ?? 0) * 9,
             ),
       );
-      pill.toggleAttribute("data-fp-small", space < 144);
+      pill.toggleAttribute("data-fp-small", space < 99);
       if (
         !separate &&
         search?.isConnected &&
@@ -190,7 +190,7 @@ function HomeControl() {
         pill.toggleAttribute("data-fp-small", true);
       }
     };
-    const size = new ResizeObserver(align);
+    const size = new view.ResizeObserver(align);
     size.observe(anchor);
     if (search) size.observe(search);
     view.addEventListener("resize", align);
@@ -213,7 +213,7 @@ function HomeControl() {
             <style>{`
       #family-switch {
         display:flex; align-items:center; justify-content:center;
-        box-sizing:border-box; position:absolute; left:var(--fp-inset,12px); top:0px; width:max-content; min-width:max-content;
+        box-sizing:border-box; position:absolute; left:calc(100% - 100vw + 2 * var(--fp-inset,12px)); top:0px; width:max-content; min-width:max-content;
         height:100%; margin:0; border:none; padding:0 13px; gap:7px; color:var(--float-fg,#f2f6fa);
         font-size:13px; font-weight:600; line-height:1; white-space:nowrap;
         border-radius:999px; background:var(--float-glass-pill,rgba(24,36,49,.92));
@@ -221,10 +221,11 @@ function HomeControl() {
         box-shadow:inset 0 0 0 1px var(--float-stroke,#ffffff24); pointer-events:auto; z-index:28;
       }
       #family-switch[data-fp-inline] {position:relative; left:auto; order:-100; flex:0 0 auto; align-self:center; height:min(100%,36px); margin:0 auto 0 12px; transform:translateX(-4px);}
-      #family-switch[data-fp-compact] .fp-player, #family-switch[data-fp-compact] img, #family-switch[data-fp-small] span {display:none}
-      #family-switch[data-fp-small] {padding:0 8px}
+      #family-switch[data-fp-compact] .fp-player, #family-switch[data-fp-small] span {display:none}
+      #family-switch[data-fp-small] {padding:0 9px}
+      #family-switch[data-fp-small] img {margin:0}
       #family-switch img { border-radius:50%; width:22px; height:22px; margin-left:-8px }
-      #family-switch .fp-player {overflow:hidden; text-overflow:ellipsis; max-width:18vw;padding-right:10px; margin-right:2px; border-right:1px solid #ffffff54}
+      #family-switch .fp-player {overflow:hidden; text-overflow:ellipsis; max-width:18vw}
       #family-switch:is(:hover,:focus,.gpfocus,.family-active) { background:var(--float-focus,#e7f5ff)!important; color:var(--float-focus-fg,#162435) !important }
       `}</style>
             <Focusable
@@ -244,8 +245,28 @@ function HomeControl() {
                   </span>
                 </>
               )}
-              <Arrows />
-              <span>Switch Player</span>
+              {player ? (
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 16 16"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="m4 6 4 4 4-4"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              ) : (
+                <>
+                  <Arrows />
+                  <span>Switch Player</span>
+                </>
+              )}
             </Focusable>
           </>,
           anchor,

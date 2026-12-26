@@ -3,6 +3,14 @@ import type { Player } from "./players";
 import { findSP } from "@decky/ui";
 import { createPortal } from "react-dom";
 
+// Only customize a switch initiated from our button. The native startup
+// chooser and the Power menu remain available for managing remembered accounts.
+let requestedUntil = 0;
+export function requestPicker() {
+  requestedUntil = Date.now() + 5000;
+  SteamClient.URL.ExecuteSteamURL("steam://changeuser");
+}
+
 // Steam supplies the only actionable controls. No overlays over PIN or
 // confirmation prompts. Restrict styling to Steam's native avatar lists.
 export function PickerNames({ players }: { players: Player[] }) {
@@ -10,6 +18,7 @@ export function PickerNames({ players }: { players: Player[] }) {
   const current = players.find((x) => x.current);
   useEffect(() => {
     if (players.length < 2) return;
+    let pair: HTMLElement | undefined;
     const owned = new Set<HTMLElement>();
     const unique = new Map<string, Player | null>();
     for (const p of players)
@@ -64,6 +73,38 @@ export function PickerNames({ players }: { players: Player[] }) {
         "url(" + JSON.stringify(current.avatar) + ")",
       );
       owned.add(list);
+      const content = list.parentElement;
+      if (
+        players.length === 2 &&
+        cards.length === 1 &&
+        (pair === list || Date.now() < requestedUntil) &&
+        list.closest(".DialogContent") &&
+        content?.firstElementChild?.querySelector("h2") &&
+        content.lastElementChild?.querySelector('[role="checkbox"]') &&
+        list.querySelector(
+          ':scope > [role="listitem"]:has([role="link"]):not(:has(img))',
+        )
+      ) {
+        pair = list;
+        requestedUntil = 0;
+        list.dataset.fpPair = "";
+        const dialog = list.closest<HTMLElement>(".DialogContent");
+        const button = doc.getElementById("family-switch");
+        const parent = dialog?.offsetParent;
+        if (dialog && button && parent) {
+          const rect = button.getBoundingClientRect();
+          const frame = parent.getBoundingClientRect();
+          dialog.style.setProperty(
+            "--fp-left",
+            Math.max(8, rect.left - frame.left) + "px",
+          );
+          dialog.style.setProperty(
+            "--fp-top",
+            Math.max(8, rect.bottom - frame.top + 10) + "px",
+          );
+          owned.add(dialog);
+        }
+      }
       const first = cards[0].getBoundingClientRect();
       const root = list.getBoundingClientRect();
       list.style.setProperty("--fp-start", first.left - root.left - 128 + "px");
@@ -72,13 +113,17 @@ export function PickerNames({ players }: { players: Player[] }) {
       for (const el of owned) {
         delete el.dataset.fpNickname;
         delete el.dataset.fpPlaying;
+        delete el.dataset.fpPair;
         el.style.removeProperty("--fp-avatar");
         el.style.removeProperty("--fp-start");
+        el.style.removeProperty("--fp-left");
+        el.style.removeProperty("--fp-top");
       }
       owned.clear();
     }
     const scan = () => {
       clear();
+      if (!pair?.isConnected) pair = undefined;
       for (const list of doc.querySelectorAll<HTMLElement>(
         '.JP-uQ9bgt4Q-:has([role="button"] img), [role="list"][aria-labelledby]:has([role="button"] img):has([role="link"])',
       )) {
@@ -140,6 +185,42 @@ export function PickerNames({ players }: { players: Player[] }) {
   [data-fp-playing]::after {top:0;left:var(--fp-start);content:"Playing now";color:var(--float-fg,#dde3ec)}
   [data-fp-playing] [role="button"] {position:relative}
   [data-fp-playing] [role="button"]::before {content:"Switch to";top:-22px;left:calc(50% - 50px);color:var(--float-fg,#dde3ec)}
+  /* The native player button stays focusable. Keep Steam's other forms intact. */
+  .DialogContent:has([data-fp-pair]) {
+    position:absolute!important;
+    top:var(--fp-top,10px)!important;
+    left:var(--fp-left,12px)!important;
+    width:min(350px,86vw)!important;
+    min-width:0!important;
+    margin:0!important;
+    box-sizing:border-box;
+    border-radius:16px!important;
+    padding:20px 22px 22px!important;
+    background:var(--float-glass-pill,rgba(28,39,54,.98))!important;
+    box-shadow:0 10px 32px #0005,inset 0 0 0 1px var(--float-stroke,#ffffff25)!important;
+    backdrop-filter:blur(var(--float-blur,18px));
+    color:var(--float-fg,#eef4fa);
+  }
+  @keyframes fp-arrive {from {translate:-36px 0;opacity:0}to {translate:0 0;opacity:1}}
+  @media (prefers-reduced-motion:no-preference) {
+    .DialogContent:has([data-fp-pair]) {animation:fp-arrive .19s cubic-bezier(.2,.7,.2,1) both!important}
+  }
+  [data-fp-pair] {font-size:14px!important}
+  [data-fp-pair] [role="button"] {border-radius:50px 50px 8px 8px}
+  [data-fp-pair] [role="button"] > :has(> img) {border-radius:50%!important}
+  [data-fp-pair] [data-fp-nickname]::after {font-size:14px!important}
+  :has(> [data-fp-pair]) > :first-child > h2 {
+    margin:0 0 15px!important; text-align:center; font-size:20px!important; line-height:26px!important;
+  }
+  .DialogBody:has([data-fp-pair]) {width:100%!important; min-width:0!important}
+  :has(> [data-fp-pair]) > :first-child > h2 + div,
+  [data-fp-pair] > [role="listitem"]:has([role="link"]):not(:has(img)),
+  [data-fp-pair] + :last-child:has([role="checkbox"]) { display:none!important }
+  [data-fp-pair] {justify-content:center!important; width:100%!important; flex-wrap:nowrap; overflow:visible; gap:42px!important; margin:0!important}
+  [data-fp-pair]::after {left:calc(50% - 121px)}
+  [data-fp-pair]::before {opacity:.74}
+  [data-fp-pair] [role="button"] img {border-radius:50%}
+  [data-fp-pair] [data-fp-nickname] {text-align:center}
   `}</style>,
     doc.head,
   );

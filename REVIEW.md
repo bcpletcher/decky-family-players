@@ -21,3 +21,7 @@ Record SteamOS channel, Steam client build, Decky version, plugin commit, enable
 On a Steam Deck running SteamOS 3.9.8, installed the ZIP using Decky and verified both local nicknames, the active profile picture, the native chooser and returning to the same account. Checked the header before and after focus changes with all CSS Loader themes off and with Float, its Banner preset and a custom palette. Navigation events exercised Right to Search, Left to the switcher and Down to the previous game. No actual account change was performed in this run.
 
 Separate browser checks used synthetic profiles and three representative layouts at four widths. SteamOS channel coverage, physical controller testing and independent community review remain open.
+
+## Verification performed for 1.2.0
+
+Installed through Decky in Gaming Mode. Tested the profile button, the two-player panel, focus on the other player, cancellation and the return to content. Verified the panel position with Float and with all CSS Loader themes off. A real switch to the second account reloaded the plugin with the new player shown and the other profile selectable. Opening Steam’s account chooser directly kept the Add Account link and startup checkbox visible. The test used two remembered accounts. Additional account counts, PIN workflows and independent channel checks remain open.
